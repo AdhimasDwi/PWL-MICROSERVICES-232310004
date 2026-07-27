@@ -1,0 +1,44 @@
+http:
+  port: 8080
+
+admin:
+  port: 9876
+  host: localhost
+
+apiEndpoints:
+  books:
+    host: localhost
+    paths: "/api/books*"
+
+  users:
+    host: localhost
+    paths: "/api/users*"
+
+
+serviceEndpoints:
+  booksService:
+    url: "http://localhost:3001"
+
+  usersService:
+    url: "http://localhost:3002"
+
+
+policies:
+  - proxy
+
+pipelines:
+  booksPipeline:
+    apiEndpoints:
+      - books
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: booksService
+
+  usersPipeline:
+    apiEndpoints:
+      - users
+    policies:
+      - proxy:
+          - action:
+              serviceEndpoint: usersService
